@@ -53,9 +53,9 @@ type Props = {
 };
 
 function getColorByPercent(percent: number) {
-  if (percent >= 80) return '#22c55e'; // red
-  if (percent >= 50) return '#f59e0b'; // yellow
-  return '#ef4444'; // green
+  if (percent >= 80) return '#cc2f4c';
+  if (percent >= 50) return '#ddcba8';
+  return '#1b3f78';
 }
 
 export function WaterQualityChart({ measurements }: Props) {
@@ -102,15 +102,7 @@ export function WaterQualityChart({ measurements }: Props) {
 
   return (
     <div className="stack">
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          marginBottom: 12,
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="chart-controls">
         <strong>Chart parameter:</strong>
 
         <select
@@ -118,14 +110,7 @@ export function WaterQualityChart({ measurements }: Props) {
           onChange={(e) =>
             setSelectedMetric(e.target.value as MetricOption['key'])
           }
-          style={{
-            minWidth: 240,
-            height: 40,
-            padding: '0 12px',
-            borderRadius: 10,
-            border: '1px solid #cbd5e1',
-            background: 'white',
-          }}
+          className="chart-select"
         >
           {metricOptions.map((option) => (
             <option key={option.key} value={option.key}>
@@ -141,63 +126,35 @@ export function WaterQualityChart({ measurements }: Props) {
         </div>
       ) : (
         <>
-          <div
-            style={{
-              display: 'flex',
-              gap: 16,
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              marginBottom: 10,
-              fontSize: 14,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span
-                style={{
-                  width: 14,
-                  height: 14,
-                  display: 'inline-block',
-                  background: '#ef4444',
-                  borderRadius: 4,
-                }}
-              />
+          <div className="chart-legend">
+            <div className="chart-legend-item">
+              <span className="chart-legend-color low" />
               <span>Below 50%</span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span
-                style={{
-                  width: 14,
-                  height: 14,
-                  display: 'inline-block',
-                  background: '#f59e0b',
-                  borderRadius: 4,
-                }}
-              />
+            <div className="chart-legend-item">
+              <span className="chart-legend-color mid" />
               <span>50–79.99%</span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span
-                style={{
-                  width: 14,
-                  height: 14,
-                  display: 'inline-block',
-                  background: '#22c55e',
-                  borderRadius: 4,
-                }}
-              />
+            <div className="chart-legend-item">
+              <span className="chart-legend-color high" />
               <span>80–100%</span>
             </div>
           </div>
 
-          <div style={{ width: '100%', height: 360 }}>
+          <div className="chart-container">
             <ResponsiveContainer>
               <BarChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" />
-                <YAxis />
+                <CartesianGrid stroke="#c9b38c" strokeDasharray="3 3" />
+                <XAxis dataKey="date" tick={{ fill: '#102750', fontSize: 12 }} />
+                <YAxis tick={{ fill: '#102750', fontSize: 12 }} />
                 <Tooltip
+                  contentStyle={{
+                    borderRadius: 12,
+                    border: '1px solid #c9b38c',
+                    backgroundColor: '#f7f1e6',
+                  }}
                   formatter={(value: number, _name, props) => {
                     const payload = props?.payload as
                       | { percent?: number }
@@ -209,7 +166,7 @@ export function WaterQualityChart({ measurements }: Props) {
                     ];
                   }}
                 />
-                <Legend />
+                <Legend wrapperStyle={{ color: '#102750' }} />
                 <Bar dataKey="value" name={currentMetric.label}>
                   {data.map((entry, index) => (
                     <Cell

@@ -25,7 +25,7 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
-      <div style={{ marginTop: 24 }}>
+      <div className="sidebar-footer">
         <button
           className="btn secondary"
           onClick={() => {

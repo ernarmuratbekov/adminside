@@ -328,7 +328,7 @@ export function WaterBodyDetails({ id }: { id: string }) {
         </div>
 
         {measurements.length > 0 && (
-          <div style={{ marginTop: 20 }}>
+          <div className="chart-wrapper">
             <WaterQualityChart measurements={measurements} />
           </div>
         )}

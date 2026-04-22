@@ -65,7 +65,7 @@ export default function LoginPage() {
           />
         </label>
 
-        {error && <div style={{ color: 'red' }}>{error}</div>}
+        {error && <div className="status-error">{error}</div>}
 
         <button className="btn" type="submit" disabled={loading}>
           {loading ? 'Вход...' : 'Login'}

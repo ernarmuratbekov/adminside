@@ -72,19 +72,12 @@ export default function DashboardPage() {
         />
 
         {error && (
-          <div style={{ color: 'red', marginBottom: 16 }}>
+          <div className="status-error">
             {error}
           </div>
         )}
 
-        <section
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, minmax(220px, 1fr))',
-            gap: 16,
-            marginBottom: 24,
-          }}
-        >
+        <section className="kpi-grid">
           <KpiCard title="Всего пользователей" value={users.length} />
           <KpiCard title="Администраторы" value={adminCount} />
           <KpiCard title="Клиенты" value={clientCount} />

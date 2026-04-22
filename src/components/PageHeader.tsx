@@ -6,16 +6,15 @@ export function PageHeader({
   action 
 }: { 
   title: string; 
-  description?: string; // Добавили типизацию для description
+  description?: string;
   action?: ReactNode; 
 }) {
   return (
     <div className="topbar">
       <div>
         <h1 className="page-title">{title}</h1>
-        {/* Рендерим description, если он передан */}
         {description && (
-          <p className="page-description" style={{ color: 'gray', marginTop: '4px' }}>
+          <p className="page-description">
             {description}
           </p>
         )}
